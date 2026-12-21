@@ -1,0 +1,18 @@
+/* Platform defaults only. Brand choices are pending. */
+@theme static {
+  --color-content: CanvasText;
+  --color-surface: Canvas;
+  --font-body: system-ui, sans-serif;
+  --spacing-unit: 1rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --duration-short: 150ms;
+  --duration-standard: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-short: 0ms;
+    --duration-standard: 0ms;
+  }
+}

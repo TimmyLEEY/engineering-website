@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  body {
+    overflow-wrap: anywhere;
+    color: var(--color-content);
+    background: var(--color-surface);
+    font-family: var(--font-body);
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-unit);
+  }
+}
