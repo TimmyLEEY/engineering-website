@@ -1,21 +1,39 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
+@import "./styles/foundations.css";
 
 @layer base {
   body {
     overflow-wrap: anywhere;
     color: var(--color-content);
     background: var(--color-surface);
-    font-family: var(--font-body);
+    font: 400 var(--text-body)/1.6 var(--font-body);
   }
 
-  a {
-    text-decoration: underline;
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
   }
+
+  a { text-decoration: underline; text-underline-offset: .22em; }
 
   nav ul {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--spacing-unit);
+    gap: .5rem var(--spacing-grid);
   }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: none;
+  }
+
+  nav a:is(:hover, :focus-visible, [aria-current]) {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  nav a[aria-current] { font-weight: 700; }
 }

@@ -1,3 +1,4 @@
+import {services,works} from '../src/data/atlas.js'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createElement } from 'react'
@@ -7,7 +8,7 @@ import { createServer } from 'vite'
 import { framePath } from '../src/utils/framePath.js'
 import { cinematic } from '../src/config/cinematic.js'
 
-test('route placeholders', async (t) => {
+test('dedicated pages and metadata', async (t) => {
   const server = await createServer({
     server: { middlewareMode: true, hmr: false, watch: null },
     optimizeDeps: { noDiscovery: true },
@@ -18,12 +19,13 @@ test('route placeholders', async (t) => {
     ['/', 'Home'],
     ['/about', 'About'],
     ['/services', 'Engineering Services'],
-    ['/services/example', 'Service Details'],
+    ['/services/example', 'Not Found'],
     ['/projects', 'Projects'],
-    ['/projects/example', 'Project Details'],
+    ['/projects/example', 'Not Found'],
     ['/leadership', 'Leadership'],
     ['/contact', 'Contact'],
     ['/request-quote', 'Request a Quote'],
+    ...[...services,...works].map(x=>[x.path,x.title]),
     ['/unknown/path', 'Not Found'],
   ]
   for (const [path, heading] of cases) {
@@ -31,9 +33,11 @@ test('route placeholders', async (t) => {
       const router = createMemoryRouter(routes, { initialEntries: [path] })
       try {
         const html = renderToStaticMarkup(createElement(RouterProvider, { router }))
-        assert.ok(html.includes('<h1>' + heading + '</h1>'))
-        assert.ok(html.includes('<title>' + heading + '</title>'))
-        assert.ok(html.includes('content="noindex"'))
+        assert.match(html, /<h1>/)
+        const title=path==='/'?'Engineering and Construction':heading
+        assert.ok(html.includes('<title>'+title+' | MMZ Construction</title>'))
+        assert.equal(html.includes('content="noindex"'),heading==='Not Found')
+        if(path==='/')assert.match(html,/Precision.*Meets.*Possibility/)
         if (path.endsWith('/example')) {
           assert.equal(router.state.matches.at(-1).params.slug, 'example')
         }

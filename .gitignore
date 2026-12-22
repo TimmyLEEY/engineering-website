@@ -22,3 +22,19 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Original client media
+/client-assets/
+# Local configuration and private working files
+.env
+.env.*
+!.env.example
+.netlify/
+*.pem
+*.key
+*.pfx
+*.p12
+/.cache/
+/coverage/
+/test-results/
+/playwright-report/

@@ -1,0 +1,40 @@
+.spec-mast {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-unit);
+  padding-block: var(--spacing-grid);
+  border-bottom: 1px solid;
+}
+
+.spec h1 { margin-block: var(--spacing-section) var(--spacing-block); }
+.spec h1 span { color: var(--color-accent); }
+.spec nav { margin-bottom: var(--spacing-grid); }
+.spec-section { padding-block: var(--spacing-block); }
+.spec-palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--spacing-grid);
+}
+
+.spec-palette li > :first-child {
+  height: clamp(6rem, 11vw, 11rem);
+  outline: 1px solid var(--color-rule);
+  outline-offset: -1px;
+  margin-bottom: .75rem;
+}
+
+.spec-sample { margin-top: var(--spacing-grid); padding-top: var(--spacing-unit); }
+.spec-sample p + p { margin-top: .75rem; }
+.spec-form { display: grid; gap: var(--spacing-grid); }
+.spec-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-unit); }
+.spec-measure {
+  display: grid;
+  grid-template-columns: 6rem auto;
+  align-items: center;
+  padding-block: .5rem;
+}
+
+.spec-measure span { height: .75rem; background: var(--color-secondary); }
+.spec .lead { margin-top: var(--spacing-grid); }
+.spec figure { align-items: end; }

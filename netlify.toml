@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  # Skip automatic Git builds for the presentation commit only.
+  ignore = "git log -1 --format=%s | grep -Fxq 'feat: complete MMZ Construction V1 client presentation website'"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

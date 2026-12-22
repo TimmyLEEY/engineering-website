@@ -13,3 +13,5 @@ export const cinematic = {
   },
   fallback: { type: 'summary', poster: null },
 }
+
+export const buildingFilm = { base: base + '/', fps: 30, lastFrame: 539 }
